@@ -31,6 +31,6 @@ jobs:
           aws-region: us-east-1
 
       - name: Deploy public to S3
-        run: aws s3 sync .output/site/ s3://bmyjacks-net --delete
+        run: aws s3 sync ./site/ s3://bmyjacks-net --delete
       - name: Clean CloudFront cache
         run: aws cloudfront create-invalidation --distribution-id E2OA319Y5C46QB --paths "/*"
